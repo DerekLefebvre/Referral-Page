@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dapper Cleaning — Refer a Friend</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #2AABEE;
+    --blue-dark: #1E8FCC;
+    --blue-deeper: #1574A8;
+    --blue-light: #E8F6FD;
+    --white: #FFFFFF;
+    --off-white: #F7FBFE;
+    --gray-50: #F0F6FA;
+    --gray-100: #D8E8F2;
+    --gray-400: #8BAFC8;
+    --gray-600: #5A7A91;
+    --gray-800: #2C4A5E;
+    --gold: #F5C842;
+    --gold-dark: #D4A930;
+    --silver: #A8C4D4;
+    --platinum: #7B68EE;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--off-white);
+    color: var(--gray-800);
+    overflow-x: hidden;
+  }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    background: linear-gradient(160deg, var(--blue) 0%, var(--blue-dark) 50%, var(--blue-deeper) 100%);
+    padding: 3rem 1.5rem 4rem;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -40%;
+    right: -20%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -30%;
+    left: -15%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .sparkle {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: rgba(255,255,255,0.6);
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+    animation: twinkle 2s ease-in-out infinite;
+  }
+  .sparkle:nth-child(1) { top: 15%; left: 10%; animation-delay: 0s; }
+  .sparkle:nth-child(2) { top: 25%; right: 12%; animation-delay: 0.7s; width: 12px; height: 12px; }
+  .sparkle:nth-child(3) { bottom: 20%; left: 20%; animation-delay: 1.3s; width: 6px; height: 6px; }
+  .sparkle:nth-child(4) { top: 40%; right: 25%; animation-delay: 0.4s; }
+  .sparkle:nth-child(5) { bottom: 30%; right: 8%; animation-delay: 1s; width: 10px; height: 10px; }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.3; transform: scale(1) rotate(0deg); }
+    50% { opacity: 1; transform: scale(1.3) rotate(20deg); }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .logo-container { margin-bottom: 1.5rem; }
+
+  .logo-container img {
+    width: 100px;
+    height: 100px;
+    border-radius: 20px;
+    background: white;
+    padding: 8px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.15;
+    margin-bottom: 0.3rem;
+    letter-spacing: -0.5px;
+  }
+
+  .hero h1 span {
+    display: block;
+    font-size: 1.6rem;
+    font-weight: 400;
+    opacity: 0.9;
+    margin-top: 0.2rem;
+  }
+
+  .hero-sub {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.85);
+    margin-top: 0.75rem;
+    font-weight: 400;
+  }
+
+  /* TIERS */
+  .tiers-section {
+    max-width: 1200px;
+    margin: -2rem auto 0;
+    padding: 0 1.5rem 3rem;
+    position: relative;
+    z-index: 3;
+  }
+
+  .tiers-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+  }
+
+  .tier-card {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 1.75rem 1.25rem;
+    text-align: center;
+    box-shadow: 0 4px 24px rgba(42, 171, 238, 0.08);
+    border: 2px solid transparent;
+    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .tier-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    border-radius: 20px 20px 0 0;
+  }
+
+  .tier-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 40px rgba(42, 171, 238, 0.15);
+  }
+
+  .tier-card.t1::before { background: linear-gradient(90deg, #A8C4D4, #C8DDE8); }
+  .tier-card.t2::before { background: linear-gradient(90deg, var(--blue), #5EC4F5); }
+  .tier-card.t3::before { background: linear-gradient(90deg, #F5C842, #FFE07A); }
+  .tier-card.t4::before { background: linear-gradient(90deg, #7B68EE, #A594FF); }
+
+  .tier-card.t4 { border-color: rgba(123, 104, 238, 0.25); }
+
+  .tier-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .t1 .tier-badge { background: linear-gradient(135deg, #E0EDF4, #C8DDE8); }
+  .t2 .tier-badge { background: linear-gradient(135deg, var(--blue-light), #B8E4F8); }
+  .t3 .tier-badge { background: linear-gradient(135deg, #FFF4D4, #FFE89A); }
+  .t4 .tier-badge { background: linear-gradient(135deg, #E8E0FF, #D4C8FF); }
+
+  .tier-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 0.15rem;
+  }
+
+  .t1 .tier-label { color: var(--silver); }
+  .t2 .tier-label { color: var(--blue); }
+  .t3 .tier-label { color: var(--gold-dark); }
+  .t4 .tier-label { color: var(--platinum); }
+
+  .tier-referrals {
+    font-size: 0.85rem;
+    color: var(--gray-400);
+    margin-bottom: 1rem;
+    font-weight: 500;
+  }
+
+  .tier-reward {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: var(--blue-dark);
+    margin-bottom: 0.15rem;
+    line-height: 1;
+  }
+
+  .tier-reward-label {
+    font-size: 0.82rem;
+    color: var(--gray-600);
+    font-weight: 500;
+    margin-bottom: 0.75rem;
+  }
+
+  .tier-bonus {
+    background: var(--blue-light);
+    border-radius: 10px;
+    padding: 0.6rem 0.75rem;
+    font-size: 0.78rem;
+    color: var(--blue-dark);
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    line-height: 1.4;
+  }
+
+  .tier-friend {
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--gray-50);
+    font-size: 0.78rem;
+    color: var(--gray-600);
+    line-height: 1.5;
+  }
+
+  .tier-friend strong {
+    color: var(--blue-dark);
+    font-weight: 700;
+  }
+
+  /* HOW IT WORKS */
+  .how-section {
+    background: var(--white);
+    padding: 4rem 1.5rem;
+  }
+
+  .how-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    text-align: center;
+    color: var(--gray-800);
+    margin-bottom: 3rem;
+  }
+
+  .how-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .how-grid::before {
+    content: '';
+    position: absolute;
+    top: 36px;
+    left: 15%;
+    right: 15%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--blue-light), var(--blue), var(--blue-light), transparent);
+    z-index: 0;
+  }
+
+  .how-step {
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .step-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--blue), var(--blue-dark));
+    color: var(--white);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 1.25rem;
+    box-shadow: 0 6px 20px rgba(42, 171, 238, 0.3);
+  }
+
+  .how-step h3 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--gray-800);
+    margin-bottom: 0.5rem;
+  }
+
+  .how-step p {
+    font-size: 0.9rem;
+    color: var(--gray-600);
+    line-height: 1.6;
+    max-width: 240px;
+    margin: 0 auto;
+  }
+
+  /* CTA */
+  .cta-section {
+    text-align: center;
+    padding: 3rem 1.5rem;
+    background: var(--off-white);
+  }
+
+  .cta-btn {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--blue), var(--blue-dark));
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    padding: 1rem 3rem;
+    border-radius: 60px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 6px 24px rgba(42, 171, 238, 0.35);
+    transition: all 0.3s ease;
+    letter-spacing: 0.5px;
+  }
+
+  .cta-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 32px rgba(42, 171, 238, 0.45);
+  }
+
+  .cta-note {
+    margin-top: 0.75rem;
+    font-size: 0.85rem;
+    color: var(--gray-400);
+  }
+
+  /* FINE PRINT */
+  .fine-print {
+    background: var(--gray-50);
+    padding: 2.5rem 1.5rem;
+    border-top: 1px solid var(--gray-100);
+  }
+
+  .fine-print-inner {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .fine-print h4 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--gray-400);
+    margin-bottom: 1rem;
+  }
+
+  .fine-print p {
+    font-size: 0.78rem;
+    color: var(--gray-600);
+    line-height: 1.8;
+    margin-bottom: 0.6rem;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 1024px) {
+    .tiers-grid { grid-template-columns: repeat(2, 1fr); max-width: 700px; margin: 0 auto; }
+  }
+
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 2rem; }
+    .hero h1 span { font-size: 1.2rem; }
+    .tiers-grid { grid-template-columns: 1fr; max-width: 380px; margin: 0 auto; }
+    .how-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .how-grid::before { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="sparkle"></div>
+  <div class="sparkle"></div>
+  <div class="sparkle"></div>
+  <div class="sparkle"></div>
+  <div class="sparkle"></div>
+  <div class="hero-content">
+    <div class="logo-container">
+      <img src="Dapper_Cleaning.png" alt="Dapper Cleaning Services Logo">
+    </div>
+    <h1>Refer a Friend,<span>Share the Sparkle</span></h1>
+    <p class="hero-sub">Love your clean? Share Dapper with friends and earn gift cards for every referral.</p>
+  </div>
+</section>
+
+<!-- TIERS -->
+<section class="tiers-section">
+  <div class="tiers-grid">
+
+    <div class="tier-card t1">
+      <div class="tier-badge">&#x2728;</div>
+      <div class="tier-label">Tier 1</div>
+      <div class="tier-referrals">1 Referral</div>
+      <div class="tier-reward">$50</div>
+      <div class="tier-reward-label">Gift Card</div>
+      <div class="tier-bonus">+ $50 bonus if they sign up for recurring</div>
+      <div class="tier-friend">Your friend gets <strong>$25 off</strong> their first cleaning</div>
+    </div>
+
+    <div class="tier-card t2">
+      <div class="tier-badge">&#x1F4AB;</div>
+      <div class="tier-label">Tier 2</div>
+      <div class="tier-referrals">2 Referrals</div>
+      <div class="tier-reward">$100</div>
+      <div class="tier-reward-label">Gift Card</div>
+      <div class="tier-bonus">+ $50 bonus for each who signs up for recurring</div>
+      <div class="tier-friend">Your friends get <strong>$25 off</strong> their first cleaning</div>
+    </div>
+
+    <div class="tier-card t3">
+      <div class="tier-badge">&#x1F451;</div>
+      <div class="tier-label">Tier 3</div>
+      <div class="tier-referrals">3 Referrals</div>
+      <div class="tier-reward">$200</div>
+      <div class="tier-reward-label">Gift Card</div>
+      <div class="tier-bonus">+ $50 bonus for each who signs up for recurring</div>
+      <div class="tier-friend">Your friends get <strong>$25 off</strong> their first cleaning</div>
+    </div>
+
+    <div class="tier-card t4">
+      <div class="tier-badge">&#x1F48E;</div>
+      <div class="tier-label">Tier 4</div>
+      <div class="tier-referrals">4 Referrals</div>
+      <div class="tier-reward">$400</div>
+      <div class="tier-reward-label">Gift Card</div>
+      <div class="tier-bonus">+ $50 bonus for each who signs up for recurring</div>
+      <div class="tier-friend">Your friends get <strong>$25 off</strong> their first cleaning</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section">
+  <h2>How It Works</h2>
+  <div class="how-grid">
+    <div class="how-step">
+      <div class="step-number">1</div>
+      <h3>Share Your Link</h3>
+      <p>Send your unique referral link to friends, family, or neighbors via text, email, or social media.</p>
+    </div>
+    <div class="how-step">
+      <div class="step-number">2</div>
+      <h3>They Book a Clean</h3>
+      <p>When your referral books and completes their first Dapper cleaning, you both get rewarded.</p>
+    </div>
+    <div class="how-step">
+      <div class="step-number">3</div>
+      <h3>You Get Paid</h3>
+      <p>Your gift card is sent automatically. Refer more friends to unlock higher tiers and bigger rewards.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <a href="#" class="cta-btn">Get My Referral Link</a>
+  <p class="cta-note">It only takes a few seconds — no account needed.</p>
+</section>
+
+<!-- FINE PRINT -->
+<section class="fine-print">
+  <div class="fine-print-inner">
+    <h4>Terms &amp; Conditions</h4>
+    <p>Gift card rewards are issued after the referred friend completes their first paid cleaning service with Dapper Cleaning Services. The recurring signup bonus of $50 per referral is issued once the referred friend enrolls in and completes their first recurring cleaning appointment.</p>
+    <p>Referred friends must be new Dapper Cleaning customers who have not previously booked a service. Self-referrals are not eligible. Reward tiers are based on the cumulative number of successful referrals and are not retroactively adjusted.</p>
+    <p>Your friend's $25 discount is applied automatically at checkout for their first booking. Gift cards are delivered via email and have no expiration date. Rewards have no cash value beyond the gift card and are non-transferable.</p>
+    <p>Dapper Cleaning Services reserves the right to modify or discontinue the referral program at any time without prior notice. For questions about the referral program, contact us at hello@dappercleaning.com.</p>
+  </div>
+</section>
+
+</body>
+</html>
